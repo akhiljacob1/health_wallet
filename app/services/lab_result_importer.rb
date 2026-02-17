@@ -38,9 +38,9 @@ class LabResultImporter
         }
         blocks << current
       elsif parts.size == 3 && current
-        # Observation line: code|value|units (only import if code is known)
+        # Observation line: code|value|units
         code, value, units = parts
-        next unless LOINC_DESCRIPTIONS.key?(code)
+        raise ParseError, "Unknown LOINC code: #{code}" unless LOINC_DESCRIPTIONS.key?(code)
 
         current[:observations] << { code:, value:, units: }
       end

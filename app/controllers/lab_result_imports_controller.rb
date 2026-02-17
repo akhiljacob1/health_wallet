@@ -17,7 +17,7 @@ class LabResultImportsController < ApplicationController
 
     @lab_result_import = LabResultImport.new(
       original_filename: file.original_filename,
-      file_content: file.read,
+      file_content: file.read.force_encoding(Encoding::UTF_8),
       status: "pending"
     )
 
