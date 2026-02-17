@@ -23,7 +23,7 @@ class LabResultImportsController < ApplicationController
 
     if @lab_result_import.save
       LabResultImportJob.perform_later(@lab_result_import.id.to_s)
-      redirect_to lab_result_import_path(@lab_result_import), notice: "Lab results file uploaded. Import is processing."
+      redirect_to lab_result_import_path(@lab_result_import)
     else
       render :new, status: :unprocessable_entity
     end

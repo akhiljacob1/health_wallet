@@ -1,8 +1,4 @@
 <div class="lab-imports-container">
-  <% if notice %>
-    <div class="flash-notice"><%= notice %></div>
-  <% end %>
-
   <%= turbo_frame_tag "import_status",
     data: (@lab_result_import.pending? || @lab_result_import.processing? ? { controller: "poll", poll_interval_value: "3000", poll_url_value: lab_result_import_path(@lab_result_import) } : {}) do %>
     <div class="lab-imports-header">
