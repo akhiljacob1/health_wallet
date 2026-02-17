@@ -1,4 +1,5 @@
 <div class="lab-imports-container">
+  <%= link_to "← Back to Imports", lab_result_imports_path, class: "back-link", data: { turbo_frame: "_top" } %>
   <%= turbo_frame_tag "import_status",
     data: (@lab_result_import.pending? || @lab_result_import.processing? ? { controller: "poll", poll_interval_value: "3000", poll_url_value: lab_result_import_path(@lab_result_import) } : {}) do %>
     <div class="lab-imports-header">
@@ -31,7 +32,5 @@
         </div>
       <% end %>
     </div>
-
-    <%= link_to "← Back to Imports", lab_result_imports_path, class: "back-link", data: { turbo_frame: "_top" } %>
   </div>
 <% end %>

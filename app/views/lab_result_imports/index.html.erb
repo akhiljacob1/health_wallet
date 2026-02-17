@@ -1,4 +1,5 @@
 <div class="lab-imports-container">
+  <%= link_to "← Back to Home", root_path, class: "back-link", data: { turbo_frame: "_top" } %>
   <div class="lab-imports-header">
     <h1>Lab Result Imports</h1>
     <%= link_to "Upload New File", new_lab_result_import_path, class: "btn btn-primary", data: { turbo_frame: "_top" } %>
@@ -54,6 +55,4 @@
       <% end %>
     </div>
   <% end %>
-
-  <%= link_to "← Back to Home", root_path, class: "back-link", data: { turbo_frame: "_top" } %>
 </div>

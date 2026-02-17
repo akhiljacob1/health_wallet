@@ -1,5 +1,6 @@
 class LabResultImportsController < ApplicationController
   PER_PAGE = 10
+  MAX_FILE_SIZE = 250.kilobytes
 
   def index
     page = params[:page].to_i
@@ -20,6 +21,12 @@ class LabResultImportsController < ApplicationController
     unless file
       @lab_result_import = LabResultImport.new
       flash.now[:alert] = "Please select a file to upload."
+      return render :new, status: :unprocessable_entity
+    end
+
+    if file.size > MAX_FILE_SIZE
+      @lab_result_import = LabResultImport.new
+      flash.now[:alert] = "File must be under 250KB."
       return render :new, status: :unprocessable_entity
     end
 
