@@ -5,7 +5,8 @@ class LabResultImportJob < ApplicationJob
     lab_result_import = LabResultImport.find(lab_result_import_id)
     lab_result_import.update!(status: "processing")
 
-    # Parsing and import logic will be added in a later step
+    LabResultImporter.new(lab_result_import.file_content).perform
+
     lab_result_import.update!(
       status: "completed",
       processed_at: Time.current
