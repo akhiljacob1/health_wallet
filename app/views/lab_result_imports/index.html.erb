@@ -1,0 +1,40 @@
+<div class="lab-imports-container">
+  <div class="lab-imports-header">
+    <h1>Lab Result Imports</h1>
+    <%= link_to "Upload New File", new_lab_result_import_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if notice %>
+    <div class="flash-notice"><%= notice %></div>
+  <% end %>
+
+  <% if @lab_result_imports.any? %>
+    <table class="lab-imports-table">
+      <thead>
+        <tr>
+          <th>Filename</th>
+          <th>Status</th>
+          <th>Uploaded</th>
+          <th>Processed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @lab_result_imports.each do |import| %>
+          <tr>
+            <td><%= link_to import.original_filename, lab_result_import_path(import), class: "import-link" %></td>
+            <td><span class="status-badge status-<%= import.status %>"><%= import.status %></span></td>
+            <td><%= import.created_at.strftime("%b %d, %Y %H:%M") %></td>
+            <td><%= import.processed_at&.strftime("%b %d, %Y %H:%M") || "—" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="no-imports">
+      <p>No lab result imports yet.</p>
+      <%= link_to "Upload your first file", new_lab_result_import_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+  <%= link_to "← Back to Home", root_path, class: "back-link" %>
+</div>

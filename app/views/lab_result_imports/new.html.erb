@@ -1,0 +1,26 @@
+<div class="lab-imports-container">
+  <div class="lab-imports-header">
+    <h1>Upload Lab Results</h1>
+  </div>
+
+  <% if flash[:alert] %>
+    <div class="flash-alert"><%= flash[:alert] %></div>
+  <% end %>
+
+  <div class="upload-card">
+    <p class="upload-description">Select an HL7 format file (.txt) containing laboratory results.</p>
+
+    <%= form_with url: lab_result_imports_path, scope: :lab_result_import, local: true, class: "upload-form" do |f| %>
+      <div class="form-group">
+        <%= f.label :file, "Choose file", class: "form-label" %>
+        <%= f.file_field :file, accept: ".txt", required: true, class: "form-file-input" %>
+      </div>
+      <div class="form-actions">
+        <%= link_to "Cancel", lab_result_imports_path, class: "btn btn-secondary" %>
+        <%= f.submit "Upload and Import", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+
+  <%= link_to "← Back to Imports", lab_result_imports_path, class: "back-link" %>
+</div>

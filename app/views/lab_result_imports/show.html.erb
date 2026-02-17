@@ -1,0 +1,48 @@
+<% if @lab_result_import.pending? || @lab_result_import.processing? %>
+  <% content_for :head do %>
+    <meta http-equiv="refresh" content="3">
+  <% end %>
+<% end %>
+
+<div class="lab-imports-container">
+  <div class="lab-imports-header">
+    <h1>Import: <%= @lab_result_import.original_filename %></h1>
+    <span class="status-badge status-<%= @lab_result_import.status %>"><%= @lab_result_import.status %></span>
+  </div>
+
+  <% if notice %>
+    <div class="flash-notice"><%= notice %></div>
+  <% end %>
+
+  <div class="import-detail">
+    <div class="import-info">
+      <div class="info-item">
+        <span class="info-label">Status</span>
+        <span class="info-value"><%= @lab_result_import.status %></span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Uploaded</span>
+        <span class="info-value"><%= @lab_result_import.created_at.strftime("%b %d, %Y at %H:%M") %></span>
+      </div>
+      <% if @lab_result_import.processed_at %>
+        <div class="info-item">
+          <span class="info-label">Processed</span>
+          <span class="info-value"><%= @lab_result_import.processed_at.strftime("%b %d, %Y at %H:%M") %></span>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @lab_result_import.failed? && @lab_result_import.error_message.present? %>
+      <div class="import-error">
+        <h3>Import failed</h3>
+        <p><%= @lab_result_import.error_message %></p>
+      </div>
+    <% end %>
+
+    <% if @lab_result_import.pending? || @lab_result_import.processing? %>
+      <p class="import-refresh">Page will refresh automatically every 3 seconds until import completes.</p>
+    <% end %>
+  </div>
+
+  <%= link_to "← Back to Imports", lab_result_imports_path, class: "back-link" %>
+</div>
