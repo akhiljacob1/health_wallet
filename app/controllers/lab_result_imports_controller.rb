@@ -1,6 +1,14 @@
 class LabResultImportsController < ApplicationController
+  PER_PAGE = 10
+
   def index
-    @lab_result_imports = LabResultImport.recent
+    page = params[:page].to_i
+    page = 1 if page < 1
+
+    @lab_result_imports = LabResultImport.recent.skip((page - 1) * PER_PAGE).limit(PER_PAGE)
+    @total_count = LabResultImport.count
+    @current_page = page
+    @total_pages = [ (@total_count / PER_PAGE.to_f).ceil, 1 ].max
   end
 
   def new
