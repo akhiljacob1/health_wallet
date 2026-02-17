@@ -136,6 +136,15 @@ Visit [http://localhost:3000](http://localhost:3000)
 bin/rails test
 ```
 
+## Lab result import
+
+Users can upload simplified HL7 lab result files to create or update patients, assessments, and observations.
+
+- **How to try it:** From the home page, click **Import Lab Results**. Upload a `.txt` file in the HL7 format described in `FHM_CODING_TASK.md`.
+- **Sample files:** Example HL7 files are in `test/fixtures/hl7/` (e.g. `John_Doe_HL7.txt`, `Multiple_Patients_HL7.txt`). Copy them to upload, or use your own file matching the HL7 format.
+- **Flow:** Upload → background job parses and upserts data → status updates on the import show page (with auto-refresh). Imported observations appear on the patient’s assessment page.
+- *Note: Lab result import endpoints are unauthenticated in this exercise; in production they would be behind authentication.*
+
 ## Data Model
 
 The application uses MongoDB with Mongoid ODM. The data model consists of three main entities:
