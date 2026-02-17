@@ -1,0 +1,34 @@
+<div class="lab-imports-container">
+  <%= link_to "← Back to Imports", lab_result_imports_path, class: "back-link" %>
+  <div class="lab-imports-header">
+    <h1>Upload Lab Results</h1>
+  </div>
+
+  <div class="upload-card">
+    <% if flash[:alert] %>
+      <div class="flash-alert"><%= flash[:alert] %></div>
+    <% end %>
+    <p class="upload-description">Select an HL7 format file (.txt) containing laboratory results, max 250KB.</p>
+
+    <%= form_with url: lab_result_imports_path, scope: :lab_result_import, local: true, class: "upload-form", data: { controller: "file-input", file_input_max_size_bytes_value: "256000" } do |f| %>
+      <div class="form-group">
+        <label class="file-input-wrapper" for="lab_result_import_file">
+          <span class="file-input-wrapper__icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </span>
+          <span class="file-input-wrapper__label" data-file-input-target="label"><span class="file-input-wrapper__action">Choose a file</span></span>
+          <span class="file-input-wrapper__hint" data-file-input-target="hint">HL7 .txt, max 250KB</span>
+          <%= f.file_field :file, accept: ".txt", id: "lab_result_import_file", class: "file-input-wrapper__input", data: { file_input_target: "input" } %>
+        </label>
+      </div>
+      <div class="form-actions">
+        <%= link_to "Cancel", lab_result_imports_path, class: "btn btn-secondary" %>
+        <%= f.submit "Upload and Import", class: "btn btn-primary", data: { file_input_target: "submitButton" } %>
+      </div>
+    <% end %>
+  </div>
+</div>
